@@ -836,7 +836,7 @@ const DATA={
  telesil: {
     nome: 'Telesil',
     cor: '#2563eb',
-    obs: 'Entrada dividida em dois blocos pagos em sequência (paga o 1º bloco inteiro e só depois o 2º). A divisão (%) e o nº de parcelas variam por produto.',
+    obs: 'Entrada dividida em dois blocos pagos em sequência (paga o 1º bloco inteiro e só depois o 2º). A divisão (%) e o nº de parcelas variam por produto. | CAMPANHA DEZEMBRO: Reserva do Cajueiro — últimas unidades; F.I. 77%; risco 20%. Grand Palazzo — remanescente; R$ 20 mil de desconto; F.I. 77%; risco 20%. Grand Paladium — unidades com preço reduzido; R$ 20 mil de desconto; F.I. 77%; risco 20%.',
     // pct80 = % da entrada no 1º bloco (o 2º bloco fica com o restante).
     // q80/q20 = nº de parcelas de cada bloco.
     // Condições comerciais de OUTUBRO/2026 (ver diretiva). Ao escolher o produto, os
@@ -845,20 +845,20 @@ const DATA={
     //   mcem     = participa do Minha Casa É Massa (false = desconto MCEM não abate)
     //   campanha = aviso mostrado no card (desconto NÃO é aplicado automaticamente)
     produtos: {
-      'grand-diamond':     { nome: 'Grand Diamond',     q80: 28, q20: 24, pct80: 67,
+      'grand-diamond':     { nome: 'Grand Diamond',     q80: 28, q20: 24, pct80: 67, campanha: 'DEZEMBRO: R$ 10 mil de desconto · torres A e B · unidades acima de R$ 280 mil · F.I. 77% · risco 20%',
         sinal: 999.99, sinalIntercalado: 999.99, semestrais: 5, atoMin: 999.99, mcem: true,
         campanha: 'Minha Casa É Massa' },
       'grand-via':         { nome: 'Grand Via',         q80: 30, q20: 24, pct80: 80,
         atoMin: 0, mcem: null, campanha: '' },
       'splendido':         { nome: 'Splendido',         q80: 33, q20: 24, pct80: 85,
         sinal: 999.99, sinalIntercalado: 999.99, semestrais: 0, atoMin: 999.99, mcem: false,
-        campanha: 'R$ 10 mil de desconto p/ unidades acima de R$ 380 mil (5 primeiras unidades)' },
+        campanha: 'DEZEMBRO: R$ 20 mil de desconto · torres B e C · unidades acima de R$ 400 mil · F.I. 77% · risco 20%' },
       'reserva-aldeprime': { nome: 'Reserva Aldeprime', q80: 24, q20: 28, pct80: 70,
         sinal: 999.99, sinalIntercalado: 999.99, semestrais: 4, atoMin: 999.99, mcem: true,
-        campanha: 'R$ 10 mil de desconto (10 primeiras unidades) · Minha Casa É Massa' },
+        campanha: 'DEZEMBRO: R$ 15 mil de desconto · unidades a partir de R$ 300 mil · últimas unidades · F.I. 77% · risco 20% · condição sujeita ao retorno de unidades' },
       'reserva-prata':     { nome: 'Reserva do Prata',  q80: 14, q20: 14, pct80: 70,
         sinal: 999.99, sinalIntercalado: 0, semestrais: 2, atoMin: 999.99, mcem: false,
-        campanha: 'R$ 10 mil de desconto' },
+        campanha: 'DEZEMBRO: R$ 20 mil de desconto · unidades remanescentes · F.I. 77% · risco 20%' },
       'custom':            { nome: 'Outro (manual)',    q80: 35, q20: 24, pct80: 80,
         atoMin: 0, mcem: null, campanha: '' },
     },
