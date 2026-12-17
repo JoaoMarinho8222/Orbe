@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07110d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Orbe"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><title>Orbe — Sales Intelligence</title><style>@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081a33"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Orbe"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><title>Orbe — Sales Intelligence</title><style>@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{
   --bg:#06100b;
   --bg-2:#0b1710;
@@ -598,6 +598,56 @@ body.light{
   .mrv-field.full{grid-column:auto}
 }
 
+<style>/* ORBE BLUE GLASS — visual operacional premium */
+:root{--bg:#071426;--bg-2:#0b1d34;--panel:#102641;--panel-2:#173453;--glass:rgba(132,177,232,.075);--glass-strong:rgba(152,194,244,.12);--stroke:rgba(169,204,244,.13);--stroke-strong:rgba(181,215,255,.23);--text:#eef5ff;--muted:#9aafca;--muted-2:#6f86a5;--moss:#65a8ff;--moss-2:#3f83e8;--moss-deep:#173f70;--lime:#b5ddff;--good:#65d7a4;--good-bg:rgba(66,201,144,.11);--bad:#ff918d;--bad-bg:rgba(255,108,108,.10);--warn:#f5c66f;--shadow:0 28px 80px rgba(0,7,20,.42);--shadow-soft:0 14px 40px rgba(0,7,20,.26)}
+body{color:var(--text);background:radial-gradient(ellipse at 76% 6%,rgba(48,126,225,.18),transparent 30%),radial-gradient(ellipse at 8% 76%,rgba(24,91,168,.14),transparent 32%),linear-gradient(135deg,#050d1a 0%,#091a30 48%,#0d2542 100%)}
+body:before{opacity:.12;background-image:linear-gradient(rgba(157,198,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(157,198,248,.07) 1px,transparent 1px)}
+.app{grid-template-columns:236px minmax(0,1fr)}.sidebar{background:linear-gradient(180deg,rgba(7,20,39,.94),rgba(5,13,26,.97));border-right-color:rgba(156,196,245,.13);backdrop-filter:blur(24px)}
+.logo-orb{background:linear-gradient(145deg,#d9edff,#63a8ff 48%,#174a87);color:#07182c;box-shadow:0 10px 30px rgba(62,143,245,.28),inset 0 1px 0 rgba(255,255,255,.72)}
+.nav-label{color:#718aa9}.nav button{color:#8ea5c1}.nav button:hover{background:rgba(116,173,239,.07);color:#e2efff}.nav button.active{background:linear-gradient(135deg,rgba(63,137,226,.22),rgba(55,111,186,.08));border-color:rgba(105,169,239,.22);color:#f0f7ff}.nav button.active:before{background:#79baff;box-shadow:0 0 13px rgba(121,186,255,.68)}
+.icon{border-color:rgba(156,198,247,.18);color:#a8cbf4;background:rgba(135,184,242,.045)}.profile{border-color:var(--stroke);background:rgba(115,164,225,.045)}.avatar{background:linear-gradient(145deg,#d2e9ff,#4a91e6);color:#0b1d35}
+.main{padding:20px 24px 42px}.crumbs{color:#8299b7}.crumbs b{color:#d0e2f8}.live{color:#a7bad3}.live i{background:#63d6a3;box-shadow:0 0 10px #63d6a3}
+.eyebrow{border-color:rgba(108,174,249,.2);background:rgba(70,144,226,.08);color:#a9d2ff}.eyebrow:before{background:#80bdff;box-shadow:0 0 10px rgba(128,189,255,.8)}.hero p,.workspace-note,.hud-meta{color:#8ca3c0}
+.btn{border-color:var(--stroke-strong);background:rgba(127,175,235,.055);color:#e1edfc;box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}.btn:hover{border-color:rgba(130,190,255,.38);background:rgba(118,173,239,.10)}.btn.primary{color:#061a31;border-color:rgba(148,203,255,.5);background:linear-gradient(135deg,#d5edff,#83bdff 52%,#438ce8);box-shadow:0 12px 28px rgba(47,126,220,.24),inset 0 1px 0 rgba(255,255,255,.75)}.btn.soft{background:rgba(73,143,224,.10);border-color:rgba(114,177,246,.21);color:#a8d0ff}
+.companybar{background:rgba(7,22,42,.72);border-color:var(--stroke);backdrop-filter:blur(20px)}.company-label{color:#8198b7}.tab{color:#8ba2bf}.tab:hover{color:#e2efff;background:rgba(125,177,237,.07)}.tab.active{color:#07182e;background:linear-gradient(135deg,#d9efff,#7ebaff);box-shadow:0 5px 18px rgba(66,139,222,.22)}
+.sim-chip{background:rgba(132,177,232,.045);color:#8ba2bf}.sim-chip:hover{color:#d5e8ff;background:rgba(128,176,234,.08)}.sim-chip.active{color:#eff7ff;border-color:rgba(107,174,249,.3);background:rgba(65,132,212,.13)}.dot{background:var(--chip,#5b9de8)}
+.workspace{grid-template-columns:minmax(270px,.92fr) minmax(340px,1.13fr) minmax(220px,.68fr);gap:13px}
+.panel{border-color:rgba(169,204,244,.14);background:linear-gradient(155deg,rgba(20,43,72,.78),rgba(9,25,46,.84));box-shadow:0 24px 68px rgba(0,5,18,.30);backdrop-filter:blur(22px)}.panel:before{background:linear-gradient(120deg,rgba(190,222,255,.055),transparent 28%,transparent 72%,rgba(77,150,230,.045))}.panel-head{border-bottom-color:rgba(169,204,244,.12)}.panel-icon{background:rgba(77,151,232,.12);border-color:rgba(115,182,249,.2);color:#add6ff}.panel-head p{color:#8ba3c0}.counter{border-color:rgba(119,179,244,.2);background:rgba(77,146,222,.08);color:#aad1ff}
+.product-select{border-color:rgba(113,175,240,.19);background:rgba(61,125,197,.075)}.form-section+.form-section{border-top-color:rgba(169,204,244,.10)}.section-title{color:#a7cefa}.section-number{background:rgba(73,145,224,.12);border-color:rgba(115,179,245,.2);color:#b1d5ff}
+.field label{color:#94abc8}.field input,.field select{border-color:rgba(169,204,244,.14);background:rgba(4,17,33,.34);color:#edf5ff}.field input::placeholder{color:#6c83a1}.field input:focus,.field select:focus{border-color:rgba(111,180,250,.55);box-shadow:0 0 0 3px rgba(70,145,224,.15),0 0 22px rgba(70,145,224,.08)}.field select option{background:#102641;color:#edf5ff}.field .prefix{color:#8199b8}.hint{color:#8299b7}.field.info input{color:#a9bed8}
+.status.ok{color:#8ee2ba;border-color:rgba(101,215,164,.24);background:rgba(66,201,144,.10)}.status.bad{color:#ffaaa4;border-color:rgba(255,145,141,.24);background:rgba(255,108,108,.09)}.checks{color:#92a9c5}.checks li.ok:before{color:#68dca8}.checks li:not(.ok):before{color:#ff918d}
+.health{border-color:var(--stroke);background:rgba(132,177,232,.045)}.ring{background:conic-gradient(#64d8a5 var(--score),rgba(255,255,255,.08) 0)}.ring:after{background:#102641}.health-bar span{background:linear-gradient(90deg,#267bd8,#75c1ff);box-shadow:0 0 12px rgba(95,169,245,.32)}
+.metric{border-color:var(--stroke);background:linear-gradient(145deg,rgba(132,177,232,.07),rgba(132,177,232,.025))}.metric.primary{background:linear-gradient(145deg,rgba(38,99,164,.58),rgba(13,42,75,.88));border-color:rgba(102,174,247,.28)}.metric.primary .k{color:#a9d2ff}.metric.primary .v{color:#f0f8ff}.metric .k{color:#94abc7}
+.result-section-title{color:#849bb8}.result-section-title:after{background:rgba(169,204,244,.10)}.fact{border-color:rgba(169,204,244,.10);background:rgba(132,177,232,.035)}.fact .k{color:#839ab7}.fact .v{color:#e1edfc}.facts .alert{border-color:rgba(245,198,111,.22);background:rgba(245,198,111,.06)}.facts .alert .k,.facts .alert .v{color:#f5cf83}.helper{background:rgba(67,137,215,.07);border-color:rgba(112,174,239,.2);color:#93abc8}
+.modal-bg{background:rgba(2,9,20,.78)}.modal{background:linear-gradient(150deg,#183653,#0a1b31);border-color:var(--stroke-strong)}.modal h3{color:#eff6ff}.modal .sub{color:#9cb5d3}.mk{color:#91a8c5}.mv{color:#e5f0fd}.footer{color:#7189a7}
+.start-screen{background:radial-gradient(ellipse at 78% 10%,rgba(53,133,223,.18),transparent 28%),linear-gradient(135deg,#050d1a,#0b1e35 62%,#102b4b)}.start-brand-mark{background:linear-gradient(145deg,#d8efff,#6aafff 52%,#20558e);color:#081a31;box-shadow:0 12px 30px rgba(63,137,226,.25)}.start-brand-sub,.start-sub,.start-footer{color:#93a9c5}.start-status{border-color:rgba(113,181,249,.22);background:rgba(77,145,220,.09);color:#a8cefa}.start-status i{background:#61d6a3;box-shadow:0 0 12px #61d6a3}.start-eyebrow{border-color:rgba(113,181,249,.22);background:rgba(77,145,220,.08);color:#a8cefa}.start-title em{color:#85bdff}
+.start-card{border-color:rgba(168,204,244,.16);background:linear-gradient(155deg,rgba(24,53,86,.74),rgba(9,25,46,.72));box-shadow:0 22px 55px rgba(0,4,15,.24);backdrop-filter:blur(20px)}.start-card:hover{border-color:rgba(120,187,251,.38);box-shadow:0 25px 58px rgba(0,4,15,.32),0 0 34px rgba(54,128,218,.10)}.start-card h3{color:#eef6ff}.start-card p{color:#92aac7}.start-card-mark{background:linear-gradient(145deg,#d3eaff,#5aa2f1);color:#09203a}.start-project-btn{border-color:rgba(167,204,246,.15);background:rgba(135,185,244,.055);color:#b3c9e4}.start-project-btn:hover{border-color:rgba(128,189,255,.34);background:rgba(76,147,226,.12);color:#edf6ff}.start-card-foot{border-top-color:rgba(169,204,244,.10)}.start-count,.start-hint{color:#91a8c6}.start-footer{border-top-color:rgba(169,204,244,.10)}
+.feature-head h2,.feature-head h3{color:#edf5ff}.feature-head .subline{color:#96adc9}
+.design-card,.dashboard-stat,.settings-box,.client-card,.rules-shell,.search-result,.notes-card{background:linear-gradient(150deg,rgba(23,49,80,.78),rgba(10,26,47,.84));border-color:var(--stroke);backdrop-filter:blur(18px)}
+.tool-menu-item,.quick-action{background:rgba(116,169,231,.055);border-color:var(--stroke);color:#e5f0ff}.tool-menu-item:hover,.quick-action:hover{background:rgba(74,143,222,.12);border-color:rgba(112,178,245,.3)}
+.badge-mini{border-color:var(--stroke);background:rgba(129,179,239,.08);color:#a9c8ec}.proposal-list-row{border-color:var(--stroke);background:rgba(125,174,234,.045)}.proposal-list-main strong{color:#ebf5ff}.proposal-list-main span{color:#91a9c7}
+.mobile-nav{background:rgba(6,19,36,.94);border-color:var(--stroke);backdrop-filter:blur(20px)}.mobile-nav button{color:#8fa8c7}.mobile-nav button.active{color:#d8ebff}.mobile-nav button.active:before{background:#75b8ff;box-shadow:0 0 12px rgba(117,184,255,.6)}
+.result-shell,.proposal-shell{position:sticky;top:15px;min-width:0}.proposal-shell .panel-body{padding:14px 13px}
+.meter-intro{display:flex;align-items:center;justify-content:space-between;gap:8px}.meter-kicker{font-size:8px;font-weight:900;letter-spacing:1px;color:#8da9ca}.meter-counter{padding:5px 8px;border:1px solid var(--stroke);border-radius:999px;background:rgba(119,175,236,.07);font-size:9px;color:#b8d8ff;font-weight:900}
+.meter-layout{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;margin-top:14px}.meter-column{display:flex;flex-direction:column;align-items:center;gap:7px}
+.meter-track{height:220px;width:37px;padding:4px;position:relative;display:flex;align-items:flex-end;overflow:hidden;border:1px solid rgba(151,193,240,.22);border-radius:22px;background:linear-gradient(180deg,rgba(6,19,36,.94),rgba(24,52,82,.72));box-shadow:inset 0 8px 18px rgba(0,0,0,.24),0 8px 25px rgba(0,0,0,.16)}
+.meter-fill{position:absolute;bottom:4px;left:4px;right:4px;height:0;border-radius:0 0 18px 18px;transition:height .65s cubic-bezier(.2,.8,.2,1),filter .35s;box-shadow:0 0 17px rgba(64,149,227,.24)}
+.meter-fill.review{background:linear-gradient(0deg,#b54e61,#e59a69)}.meter-fill.adjust{background:linear-gradient(0deg,#d48b54,#f3c66e)}.meter-fill.close{background:linear-gradient(0deg,#398ad9,#6eb9ee)}.meter-fill.perfect{background:linear-gradient(0deg,#159b70,#72e0b1);box-shadow:0 0 22px rgba(70,219,157,.45)}
+.meter-cap{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#a6cfff;box-shadow:0 0 11px rgba(128,189,255,.45)}
+.meter-percent{font-family:var(--display);font-size:19px;font-weight:800;color:#d6eaff}.meter-message{font-family:var(--display);font-size:19px;line-height:1.08;letter-spacing:-.6px;font-weight:800}
+.meter-message.perfect{color:#78e4b3}.meter-message.close{color:#8cc9ff}.meter-message.adjust{color:#f4c779}.meter-message.review{color:#f29ba2}.meter-copy p{margin:7px 0 0;color:#9bb1cc;font-size:9px;line-height:1.5}
+.meter-summary{margin-top:10px;padding:8px 9px;border:1px solid var(--stroke);border-radius:10px;background:rgba(125,177,236,.055);font-size:8px;line-height:1.45;color:#bbd1eb}
+.meter-check-title{margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--stroke);font-size:8px;text-transform:uppercase;letter-spacing:.9px;color:#8da8c6;font-weight:900}
+.meter-checks{display:grid;gap:9px;margin:0;padding:0;list-style:none}.meter-checks li{display:grid;grid-template-columns:12px 1fr;gap:7px;align-items:start;color:#b3c6df;font-size:8px;line-height:1.4}
+.meter-checks li i{width:11px;height:11px;border-radius:50%;margin-top:1px;border:1px solid rgba(242,156,160,.45);background:rgba(242,124,130,.11)}
+.meter-checks li.ok i{border-color:rgba(94,219,166,.5);background:rgba(70,209,151,.18);position:relative}.meter-checks li.ok i:after{content:"";position:absolute;left:3px;top:2px;width:3px;height:5px;border-right:1.5px solid #72e0b1;border-bottom:1.5px solid #72e0b1;transform:rotate(40deg)}
+.meter-checks li small{display:block;margin-top:3px;color:#8198b6;font-size:7px;line-height:1.45;font-weight:600}.meter-footnote{margin-top:14px;padding-top:10px;border-top:1px solid var(--stroke);font-size:7px;line-height:1.5;color:#788eac}
+.proposal-hub-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.proposal-list{display:grid;gap:7px;margin-top:12px}
+.proposal-list-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--stroke);border-radius:12px}.proposal-list-main{min-width:0;display:grid;gap:3px}.proposal-list-main strong{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.proposal-list-main span{font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.proposal-list-row>small{color:#829ab8;font-size:8px}
+@media(max-width:1320px){.app{grid-template-columns:218px minmax(0,1fr)}.main{padding-left:19px;padding-right:19px}.workspace{grid-template-columns:minmax(260px,.9fr) minmax(300px,1.05fr) minmax(205px,.7fr);gap:10px}.meter-layout{grid-template-columns:48px 1fr;gap:8px}.meter-track{height:200px;width:32px}}
+@media(max-width:1120px){.workspace{grid-template-columns:minmax(0,1fr) minmax(250px,.78fr)}.form-shell{grid-column:1/-1}.result-shell,.proposal-shell{grid-column:auto;grid-row:auto;position:static}.proposal-list-row{grid-template-columns:minmax(0,1fr) auto auto}.proposal-list-row>small{display:none}}
+@media(max-width:760px){.app{display:block}.sidebar{display:none}.main{padding:14px 12px 90px}.topbar{align-items:flex-start;flex-direction:column;padding-bottom:13px}.top-actions{width:100%;flex-wrap:wrap}.hero{align-items:flex-start;flex-direction:column}.hero h1{font-size:28px}.hero-cta{width:100%;flex-wrap:wrap}.workspace{grid-template-columns:1fr}.form-shell,.result-shell,.proposal-shell{grid-column:auto;grid-row:auto;position:static}.result-hero{grid-template-columns:1fr 1fr}.proposal-list-row{grid-template-columns:1fr auto}.proposal-list-row>small{display:none}.proposal-list-row .badge-mini{display:none}.proposal-hub-actions{flex-direction:column}.proposal-hub-actions .btn{width:100%}.meter-layout{grid-template-columns:54px 1fr}}
+@media(prefers-reduced-motion:reduce){.meter-fill,.panel,.btn{transition:none!important}}
 </style></head><body>
 <div class="start-screen" id="startScreen">
   <div class="start-shell">
@@ -627,13 +677,18 @@ body.light{
     <nav class="nav">
       <button type="button" data-nav="overview"><span class="icon">⌂</span><span class="txt">Início</span></button>
       <button class="active" type="button" data-nav="simulator"><span class="icon">◈</span><span class="txt">Simulador</span></button>
-      <button type="button" data-nav="kanban"><span class="icon">▦</span><span class="txt">Kanban</span></button>
+      <button type="button" data-nav="properties"><span class="icon">⌂</span><span class="txt">Empreendimentos</span></button>
+      <button type="button" data-nav="proposals"><span class="icon">▤</span><span class="txt">Propostas</span></button>
+    </nav>
+    <div class="nav-label">Gestão comercial</div>
+    <nav class="nav">
       <button type="button" data-nav="clients"><span class="icon">◎</span><span class="txt">Clientes</span></button>
+      <button type="button" data-nav="followup"><span class="icon">▦</span><span class="txt">Acompanhamento</span></button>
+      <button type="button" data-nav="history"><span class="icon">◌</span><span class="txt">Histórico</span></button>
     </nav>
     <div class="nav-label">Sistema</div>
     <nav class="nav">
-      <button type="button" id="navHistory"><span class="icon">◌</span><span class="txt">Histórico</span></button>
-      <button type="button" id="navNotes"><span class="icon">▤</span><span class="txt">Notas</span></button>
+      <button type="button" id="navNotes"><span class="icon">▧</span><span class="txt">Notas</span></button>
       <button type="button" data-nav="settings"><span class="icon">⚙</span><span class="txt">Configurações</span></button>
     </nav>
     <div class="sidebar-bottom">
@@ -675,14 +730,18 @@ body.light{
     <div class="tools-bar"><div class="tool-group"><button class="quick-btn tools-menu-trigger" id="toolsMenu" type="button">☰ Ferramentas <span>⌄</span></button><div class="legacy-tools" aria-hidden="true"><button class="btn compact" id="saveHistory">◌ Salvar no histórico</button><button class="btn compact" id="openHistory">Histórico</button><button class="btn compact" id="openKanban">▦ Kanban</button><button class="btn compact" id="openNotes">▤ Notas</button><button class="btn compact" id="openCompare">⇄ Comparar propostas</button><button class="btn compact" id="openPresentation">◐ Apresentar</button><button class="quick-btn" id="quickActions" type="button">＋ Ações rápidas</button></div></div><div class="ghost-note">Mais ações em um só lugar.</div></div>
 
     <section class="workspace">
-      <section class="panel">
-        <div class="panel-head"><div class="panel-title"><div class="panel-icon">⌁</div><div><h3>Dados da proposta</h3><p>Alimente a condição e acompanhe o efeito em tempo real.</p></div></div><div class="counter" id="productBadge">—</div></div>
+      <section class="panel form-shell">
+        <div class="panel-head"><div class="panel-title"><div class="panel-icon">⌁</div><div><h3>Dados da proposta</h3><p>Cliente, empreendimento e condições de pagamento.</p></div></div><div class="counter" id="productBadge">—</div></div>
         <div class="panel-body" id="formPanel"></div>
       </section>
       <section class="panel result-shell">
-        <div class="panel-head"><div class="panel-title"><div class="panel-icon">◉</div><div><h3>Orbe Intelligence</h3><p>Leitura da saúde financeira da proposta.</p></div></div><button class="btn soft" id="panelSummary">▣ Proposta</button></div>
+        <div class="panel-head"><div class="panel-title"><div class="panel-icon">◈</div><div><h3>Composição da proposta</h3><p>Valores calculados e detalhamento do fluxo.</p></div></div><button class="btn soft" id="panelSummary">▣ Proposta</button></div>
         <div class="panel-body" id="resultPanel"></div>
       </section>
+      <aside class="panel proposal-shell">
+        <div class="panel-head"><div class="panel-title"><div class="panel-icon">▥</div><div><h3>Termômetro da proposta</h3><p>Critérios atendidos nesta simulação.</p></div></div></div>
+        <div class="panel-body" id="proposalMeter"></div>
+      </aside>
     </section>
     <div class="footer">Orbe • ferramenta de simulação comercial. Os resultados são estimativos e devem ser conferidos com as condições vigentes antes da formalização.</div>
 
@@ -691,7 +750,7 @@ body.light{
   <button type="button" data-mobile-nav="dashboard"><span class="mi">⌂</span><span>Início</span></button>
   <button type="button" data-mobile-nav="simulator" class="active"><span class="mi">◈</span><span>Simular</span></button>
   <button type="button" data-mobile-nav="quick"><span class="mi">＋</span><span>Ações</span></button>
-  <button type="button" data-mobile-nav="kanban"><span class="mi">▦</span><span>Kanban</span></button>
+  <button type="button" data-mobile-nav="kanban"><span class="mi">▦</span><span>Fluxo</span></button>
   <button type="button" data-mobile-nav="history"><span class="mi">◌</span><span>Histórico</span></button>
 </div>
 </section>
@@ -1548,7 +1607,27 @@ function renderWorkspace(id){
   });
   renderResult(id);
 }
-function renderResult(id){const st=states[id],c=DATA[st.c],r=calcResult(st,c);const panel=document.getElementById('resultPanel');if(!panel)return;const strong=r.highlight.find(x=>x[3]==='strong')||r.highlight[0];const others=r.highlight.filter(x=>x!==strong);panel.innerHTML=`<div class="status ${r.status.ok?'ok':'bad'}">${r.status.ok?'✓ ':'⚠ '}${r.status.titulo}<ul class="checks">${r.status.checks.map(q=>`<li class="${q.ok?'ok':''}"><span>${q.label}</span>${q.detail?`<small>${q.detail}</small>`:''}</li>`).join('')}</ul></div><div class="result-hero"><div class="metric primary"><div class="k">${strong[0]}</div><div class="v">${val(strong[1],strong[2])}</div></div>${others.slice(0,1).map(x=>`<div class="metric"><div class="k">${x[0]}</div><div class="v">${val(x[1],x[2])}</div></div>`).join('')}</div>${others.length>1?`<div class="result-section"><div class="result-section-title">Outros destaques</div><div class="facts">${others.slice(1).map(x=>`<div class="fact"><div class="k">${x[0]}</div><div class="v">${val(x[1],x[2])}</div></div>`).join('')}</div></div>`:''}<div class="result-section"><div class="result-section-title">Detalhamento</div><div class="facts">${r.rows.map(x=>`<div class="fact ${x[3]==='alert'?'alert':''}"><div class="k">${x[0]}</div><div class="v">${val(x[1],x[2])}</div></div>`).join('')}</div></div><div class="helper">O indicador principal foi destacado para facilitar a leitura durante o atendimento. Use o resumo para enviar a condição ao cliente.</div><button class="btn primary summary-wide" id="summaryWide">📄 Gerar resumo para cliente</button>`;document.getElementById('summaryWide').onclick=()=>modal(id)}
+function renderResult(id){
+  const st=states[id],c=DATA[st.c],r=calcResult(st,c);
+  const panel=document.getElementById('resultPanel'),meter=document.getElementById('proposalMeter');
+  if(!panel)return;
+  const strong=r.highlight.find(x=>x[3]==='strong')||r.highlight[0],others=r.highlight.filter(x=>x!==strong);
+  panel.innerHTML=`<div class="result-hero"><div class="metric primary"><div class="k">${strong?escapeHtml(strong[0]):'Resultado principal'}</div><div class="v">${strong?val(strong[1],strong[2]):'—'}</div></div>${others.slice(0,1).map(x=>`<div class="metric"><div class="k">${escapeHtml(x[0])}</div><div class="v">${val(x[1],x[2])}</div></div>`).join('')}</div>${others.length>1?`<div class="result-section"><div class="result-section-title">Outros destaques</div><div class="facts">${others.slice(1).map(x=>`<div class="fact"><div class="k">${escapeHtml(x[0])}</div><div class="v">${val(x[1],x[2])}</div></div>`).join('')}</div></div>`:''}<div class="result-section"><div class="result-section-title">Detalhamento</div><div class="facts">${r.rows.map(x=>`<div class="fact ${x[3]==='alert'?'alert':''}"><div class="k">${escapeHtml(x[0])}</div><div class="v">${val(x[1],x[2])}</div></div>`).join('')}</div></div><div class="helper">Os valores são recalculados conforme você altera os dados. Confira o termômetro ao lado para identificar critérios pendentes.</div><button class="btn primary summary-wide" id="summaryWide">▤ Gerar resumo para cliente</button>`;
+  document.getElementById('summaryWide').onclick=()=>modal(id);
+  if(!meter)return;
+  const checks=Array.isArray(r.status.checks)?r.status.checks:[],passed=checks.filter(q=>q&&q.ok).length;
+  let score=checks.length?Math.round(passed/checks.length*100):(r.status.ok?100:0);
+  if(!r.status.ok)score=Math.min(score,95);
+  const perfect=!!r.status.ok&&score===100,state=perfect?'perfect':score>=67?'close':score>0?'adjust':'review';
+  const headline=perfect?'PERFEITO!':score>=67?'QUASE LÁ':score>0?'AJUSTAR PROPOSTA':'EM ANÁLISE';
+  const explanation=perfect?'Todos os critérios cadastrados para esta condição foram atendidos.':checks.length?passed+' de '+checks.length+' critérios atendidos. Confira os pontos pendentes abaixo.':'Preencha os dados necessários para concluir a análise.';
+  const criteria=checks.length?checks.map(q=>'<li class="'+(q.ok?'ok':'pending')+'"><i></i><div><span>'+escapeHtml(q.label||'Critério')+'</span>'+(q.detail?'<small>'+escapeHtml(q.detail)+'</small>':'')+'</div></li>').join(''):'<li class="'+(r.status.ok?'ok':'pending')+'"><i></i><div><span>'+escapeHtml(r.status.titulo||'Aguardando dados da proposta')+'</span></div></li>';
+  meter.innerHTML='<div class="meter-intro"><span class="meter-kicker">ADERÊNCIA ÀS REGRAS</span><span class="meter-counter">'+(checks.length?passed+'/'+checks.length:'—')+'</span></div>'+
+    '<div class="meter-layout"><div class="meter-column" aria-label="Indicador visual de critérios atendidos"><div class="meter-track"><div class="meter-fill '+state+'" style="height:'+score+'%"></div><span class="meter-cap"></span></div><span class="meter-percent">'+score+'%</span></div>'+
+    '<div class="meter-copy"><div class="meter-message '+state+'">'+headline+'</div><p>'+explanation+'</p><div class="meter-summary">'+escapeHtml(r.status.titulo||'Validação da proposta')+'</div></div></div>'+
+    '<div class="meter-check-title">Critérios avaliados</div><ul class="meter-checks">'+criteria+'</ul>'+
+    '<div class="meter-footnote">Indicador visual baseado nas validações cadastradas no Orbe. Não representa aprovação bancária nem substitui a conferência das condições oficiais.</div>';
+}
 function removeCard(id){delete states[id];cards=cards.filter(x=>x!==id);saveDrafts();if(activeCard===id)activeCard=cards.at(-1)||null;if(activeCard){const st=states[activeCard];active=st.c;document.getElementById('heading').textContent='Calculadora '+DATA[st.c].nome;document.getElementById('obs').textContent=DATA[st.c].obs||'';renderWorkspace(activeCard)}else{addCard()}renderSimList()}
 function resetCard(id){const st=states[id];if(!st)return;const c=DATA[st.c];getFields(c).forEach(f=>{if(fieldType(f)==='money')st.v[fieldKey(f)]=0});st.t={};auto(st,c);renderWorkspace(id)}
 function modal(id){const st=states[id],c=DATA[st.c],r=calcResult(st,c);const bg=document.createElement('div');bg.className='modal-bg';bg.innerHTML=`<div class="modal" style="--modal:${c.cor}"><div style="display:flex;justify-content:space-between;gap:12px"><div><h3>${escapeHtml(st.clientName||c.nome)}</h3><div class="sub">${r.status.ok?'✓ ':'⚠ '}${r.status.titulo}</div></div><button class="btn" data-close>Fechar</button></div><div class="mrows">${r.resumo.map(x=>`<div class="mrow"><span class="mk">${escapeHtml(String(x[0]))}</span><span class="mv">${escapeHtml(String(val(x[1],x[2])))}</span></div>`).join('')}</div><div class="mact"><button class="btn" data-close>Fechar</button><button class="btn primary" data-print>🖨️ Imprimir / PDF</button></div></div>`;const close=()=>bg.remove();bg.addEventListener('click',e=>{if(e.target===bg)close()});bg.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);bg.querySelector('[data-print]').onclick=()=>window.print();document.body.appendChild(bg)}
@@ -1852,6 +1931,15 @@ function openClients(){
   const html=clients.length?clients.map(function(x){return '<div class="client-card fade-up"><strong>'+escapeHtml(x.client)+'</strong><span>'+escapeHtml([...new Set(x.meta)].join(' · '))+'</span><div class="client-stage"><span class="badge-mini '+(x.stage==='Fechado'?'good':x.stage==='Negociação'||x.stage==='Proposta enviada'?'warn':'')+'">'+escapeHtml(x.stage)+'</span></div></div>';}).join(''):'<div class="empty-state" style="grid-column:1/-1"><strong>Nenhum cliente registrado</strong><span>Identifique o cliente em uma simulação para ele aparecer aqui.</span></div>';
   featureRoot('<div class="feature-head"><div><h2>Clientes</h2><p class="subline">Visão consolidada dos clientes encontrados nas simulações e no histórico local.</p></div><button class="btn compact" data-feature-close>Fechar</button></div><div class="client-grid">'+html+'</div>');
 }
+function openProposals(){
+  const rows=buildRecentRows();
+  const items=rows.length?rows.map(function(x,i){return '<div class="proposal-list-row"><div class="proposal-list-main"><strong>'+escapeHtml(x.client)+'</strong><span>'+escapeHtml(x.meta)+'</span></div><span class="badge-mini '+(x.stage==='Fechado'?'good':x.stage==='Negociação'||x.stage==='Proposta enviada'?'warn':'')+'">'+escapeHtml(x.stage)+'</span><small>'+escapeHtml(x.date)+'</small><button class="btn compact" data-proposal-open="'+i+'">Abrir</button></div>'}).join(''):'<div class="empty-state"><strong>Nenhuma proposta registrada</strong><span>Crie uma simulação e identifique o cliente para organizar suas propostas aqui.</span></div>';
+  const bg=featureRoot('<div class="feature-head"><div><div class="eyebrow">Gestão comercial</div><h2>Propostas</h2><p class="subline">Acesse as simulações abertas e as propostas guardadas no histórico deste navegador.</p></div><div class="feature-actions"><button class="btn compact" data-feature-close>Fechar</button></div></div><div class="proposal-list">'+items+'</div><div class="proposal-hub-actions"><button class="btn" id="proposalHubCompare">⇄ Comparar propostas</button><button class="btn primary" id="proposalHubPresent">▤ Apresentar proposta atual</button></div>');
+  bg.querySelectorAll('[data-proposal-open]').forEach(function(btn){btn.onclick=function(){const x=rows[Number(btn.dataset.proposalOpen)];bg.hidden=true;if(x.kind==='current')showSimulation(x.id);else loadHistory(x.hist)}});
+  bg.querySelector('[data-feature-close]').onclick=function(){bg.hidden=true};
+  bg.querySelector('#proposalHubCompare').onclick=function(){bg.hidden=true;openCompare()};
+  bg.querySelector('#proposalHubPresent').onclick=function(){bg.hidden=true;openPresentation()};
+}
 function applyDensity(mode){
   document.body.classList.toggle('density-compact',mode==='compact');
   localStorage.setItem('orbe-density',mode);
@@ -2010,9 +2098,15 @@ function openPresentation(){
 function syncDesignEvents(){
   const search=document.getElementById('commandButton'),quick=document.getElementById('quickActions'),present=document.getElementById('openPresentation'),tools=document.getElementById('toolsMenu');
   if(search)search.onclick=openSearch;if(quick)quick.onclick=openQuickActions;if(present)present.onclick=openPresentation;if(tools)tools.onclick=openToolsMenu;
-  document.querySelectorAll('[data-nav="overview"]').forEach(function(b){b.onclick=openStartScreen});
-  document.querySelectorAll('[data-nav="clients"]').forEach(function(b){b.onclick=openClients});
-  document.querySelectorAll('[data-nav="settings"]').forEach(function(b){b.onclick=openSettings});
+  function markNav(activeButton){document.querySelectorAll('.sidebar .nav button').forEach(function(x){x.classList.toggle('active',x===activeButton)})}
+  document.querySelectorAll('[data-nav="overview"]').forEach(function(b){b.onclick=function(){markNav(b);openStartScreen()}});
+  document.querySelectorAll('[data-nav="simulator"]').forEach(function(b){b.onclick=function(){markNav(b);document.getElementById('startScreen').hidden=true;document.querySelector('.hero')?.scrollIntoView({behavior:'smooth',block:'start'})}});
+  document.querySelectorAll('[data-nav="properties"]').forEach(function(b){b.onclick=function(){markNav(b);openStartScreen()}});
+  document.querySelectorAll('[data-nav="proposals"]').forEach(function(b){b.onclick=function(){markNav(b);openProposals()}});
+  document.querySelectorAll('[data-nav="followup"]').forEach(function(b){b.onclick=function(){markNav(b);openKanban()}});
+  document.querySelectorAll('[data-nav="clients"]').forEach(function(b){b.onclick=function(){markNav(b);openClients()}});
+  document.querySelectorAll('[data-nav="history"]').forEach(function(b){b.onclick=function(){markNav(b);openHistory()}});
+  document.querySelectorAll('[data-nav="settings"]').forEach(function(b){b.onclick=function(){markNav(b);openSettings()}});
   document.querySelectorAll('[data-nav="quick"]').forEach(function(b){b.onclick=openQuickActions});
   document.querySelectorAll('[data-mobile-nav]').forEach(function(b){
     b.onclick=function(){
