@@ -2159,12 +2159,13 @@ function renderStartScreen(){
   if(!grid)return;
   const cardsHtml=ORDER.map(function(id){
     const company=DATA[id]||{nome:id,cor:'#7da887',obs:'',products:{}};
+    const companyTitle=id==='barcelos'?'Barcelos':(company.nome||id);
     const products=Object.entries(getProducts(company)||{});const visibleProducts=products.slice(0,5);
     const accent=company.cor||'#7da887';
-    const initial=String(company.nome||id).trim().charAt(0).toUpperCase()||'?';
+    const initial=String(companyTitle).trim().charAt(0).toUpperCase()||'?';
     return '<div class="start-card" data-start-company="'+escapeAttr(id)+'" tabindex="0" role="button" style="--card-accent:'+accent+';--card-accent-soft:'+accent+'20">'+
-      '<div class="start-card-head"><span class="start-card-mark">'+escapeHtml(initial)+'</span><button type="button" class="start-card-arrow" data-start-company-btn="'+escapeAttr(id)+'" aria-label="Abrir '+escapeAttr(company.nome||id)+'">→</button></div>'+
-      '<h3>'+escapeHtml(company.nome||id)+'</h3>'+
+      '<div class="start-card-head"><span class="start-card-mark">'+escapeHtml(initial)+'</span><button type="button" class="start-card-arrow" data-start-company-btn="'+escapeAttr(id)+'" aria-label="Abrir '+escapeAttr(companyTitle)+'">→</button></div>'+
+      '<h3>'+escapeHtml(companyTitle)+'</h3>'+
       '<p>Escolha a construtora ou entre direto no empreendimento.</p>'+
       '<div class="start-card-list">'+(visibleProducts.length?visibleProducts.map(function(pair){
         const key=pair[0],p=pair[1]||{};
