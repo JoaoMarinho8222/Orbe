@@ -1041,113 +1041,58 @@ const DATA={
  compute(i){const liq=i.valorTabela-i.desconto,cap=i.renda*ORBE_RULES.common.incomePct,inter=(i.valorIntercalada||0)*i.semestrais,total=i.sinal+i.chaves+i.fgts+i.subsidio+i.financiamento,entrada=liq-total-inter,parc=i.qtdMensais>0?entrada/i.qtdMensais:0,fi=liq?total/liq:0,ep=liq?entrada/liq:0,okP=i.qtdMensais>0&&i.qtdMensais<=ORBE_RULES.engemat.maxParcelas,status=health({parcela:parc,capacidade:cap,entradaPct:ep,fi});const entradaMax=cap*i.qtdMensais,sinalMax=liq-(total-i.sinal)-inter,sinalSug=Math.min(menorSinal(liq,total-i.sinal,inter,entradaMax),sinalMax);return{status:{...status,ok:status.ok&&okP,titulo:!okP?`Nº de parcelas fora do limite (máx. ${ORBE_RULES.engemat.maxParcelas}x)`:status.titulo,checks:[...status.checks,{label:`Parcelamento em até ${ORBE_RULES.engemat.maxParcelas}x (atual: ${i.qtdMensais}x)`,ok:okP}]},highlight:[['Entrada parcelada',entrada,'money'],[`Parcela mensal (${i.qtdMensais}x)`,parc,'money','strong']],rows:[['Líquido (tabela − desconto)',liq,'money'],['Capacidade de pagamento ('+rulePctText(ORBE_RULES.common.incomePct)+')',cap,'money'],['Total aportado',total,'money'],['Intercaladas semestrais',inter,'money'],['Entrada % do imóvel',ep,'pct'],['F.I. Real',fi,'pct'],...(!status.ok&&sinalSug>i.sinal?[['Sinal sugerido p/ ficar saudável',Math.ceil(sinalSug),'money','alert']]:[])],resumo:[['Valor do imóvel',i.valorTabela,'money'],...(i.desconto>0?[['Desconto aplicado',i.desconto,'money']]:[]),['Valor do imóvel com desconto',liq,'money'],['Valor do financiamento',i.financiamento,'money'],['FGTS',i.fgts||0,'money'],...(i.subsidio>0?[['Subsídio',i.subsidio,'money']]:[]),['Sinal (ato)',i.sinal,'money'],['Chaves',i.chaves,'money'],['Entrada parcelada',entrada,'money'],['Mensais',`${i.qtdMensais}x de ${money(parc)}`,'text'],['Intercaladas semestrais',i.semestrais>0?`${i.semestrais}x de ${money(i.valorIntercalada)}`:'—','text'],['Valor total das intercaladas',inter,'money'],['Parcela Caixa (pós-chaves)',i.parcelaCaixa||0,'money'],...(!okP?[['Nº de parcelas informado',`${i.qtdMensais}x`,'text','alert']]:[])]};}
  },
  barcelos: {
-    nome: 'Barcelos',
-    cor: '#7c3aed',
-    obs: 'Escolha o plano: Plano Caixa (MCMV — sinal mín. R$ 1.000, saldo em até 60x) ou Plano Direto (sem banco — sinal mín. 30%, saldo em até 36x). Nos dois: 2 intercaladas + chaves, e a parcela mensal fica limitada a 20% da renda.',
+    nome: 'Barcelos Associativo', cor: '#7c3aed',
+    obs: 'Simuladores baseados na planilha Barcelos Associativo: Plano Caixa (financiamento bancário + fluxo da construtora) e Venda Direta (fluxo integral com a construtora).',
     produtos: {
-      'caixa':  { nome: 'Plano Caixa (MCMV)', plano: 'caixa',  maxParcelas: 60, qtdParcelas: 60, qtdIntercaladas: 2 },
-      'direto': { nome: 'Plano Direto',       plano: 'direto', maxParcelas: 36, qtdParcelas: 36, qtdIntercaladas: 2 },
+      caixa: {nome:'Associativo Caixa',plano:'caixa',valorImovel:235000,desconto:0,avaliacaoCaixa:220000,financiamento:176000,fgts:0,subsidio:0,rendaAprovada:3000,parcelaCaixa:720,aVista:2000,qtdSinalParcelado:0,valorSinalParcelado:0,intercalada:5000,qtdIntercaladas:2,chave:5000,valorMensalConstrutora:716.67},
+      direto: {nome:'Associativo Venda Direta',plano:'direto',valorImovel:235000,desconto:0,rendaAprovada:20000,aVista:70500,qtdSinalParcelado:0,valorSinalParcelado:0,intercalada:10000,qtdIntercaladas:2,chave:10000.04,valorMensalConstrutora:3736.11}
     },
     fields: [
-      { key: 'rendaAprovada',  label: (v) => (v.plano === 'direto' ? 'Renda do cliente' : 'Renda aprovada na Caixa'), type: 'money', def: 10235.74 },
-      { key: 'valorImovel',    label: 'Valor do imóvel',                type: 'money', def: 230000,
-        hint: (v) => (v.plano === 'direto' ? '' : 'Unidades a partir de R$ 230.000.') },
-      { key: 'avaliacaoCaixa', label: 'Avaliação da Caixa',             type: 'money', def: 220000, info: true,
-        visivel: (v) => v.plano !== 'direto' },
-      { key: 'financiamento',  label: 'Valor do financiamento',         type: 'money', def: 131192.88,
-        visivel: (v) => v.plano !== 'direto' },
-      { key: 'fgts',           label: 'FGTS',                           type: 'money', def: 0,
-        visivel: (v) => v.plano !== 'direto' },
-      { key: 'subsidio',       label: 'Subsídio do governo',            type: 'money', def: 0,
-        visivel: (v) => v.plano !== 'direto' },
-      { key: 'aVista',         label: 'Sinal / entrada à vista (1ª parte)', type: 'money', def: 15000,
-        hint: (v) => (v.plano === 'direto' ? 'Sinal mínimo: 30% do imóvel (soma com a 2ª parte).' : 'Sinal mínimo: R$ 1.000 (soma com a 2ª parte).') },
-      { key: 'sinalIntercalado', label: 'Sinal intercalado (2ª parte)', type: 'money', def: 0 },
-      { key: 'intercalada',    label: 'Valor de cada intercalada',      type: 'money', def: 10000 },
-      { key: 'qtdIntercaladas',label: 'Nº de intercaladas',             type: 'int',   def: 2 },
-      { key: 'chave',          label: 'Chaves',                         type: 'money', def: 13807.12 },
-      { key: 'qtdParcelas',    label: (v) => `Nº de parcelas (até ${v.maxParcelas || 60})`, type: 'int', def: 60 },
-      // Informativo: só começa a ser paga na entrega das chaves (só existe no Plano Caixa).
-      { key: 'parcelaCaixa',   label: 'Parcela Caixa (pós-chaves)',     type: 'money', def: 0, info: true,
-        visivel: (v) => v.plano !== 'direto',
-        autoDefault: (v) => Math.round((v.rendaAprovada || 0) * 0.30 * 100) / 100 },
+      {key:'rendaAprovada',label:'Renda líquida do cliente',type:'money',def:3000},
+      {key:'valorImovel',label:'Valor do imóvel / unidade',type:'money',def:235000},
+      {key:'desconto',label:'Desconto',type:'money',def:0},
+      {key:'avaliacaoCaixa',label:'Valor de avaliação',type:'money',def:220000,visivel:v=>v.plano==='caixa'},
+      {key:'financiamento',label:'Financiamento Caixa (CEF)',type:'money',def:176000,visivel:v=>v.plano==='caixa'},
+      {key:'subsidio',label:'Subsídio',type:'money',def:0,visivel:v=>v.plano==='caixa'},
+      {key:'fgts',label:'FGTS',type:'money',def:0,visivel:v=>v.plano==='caixa'},
+      {key:'parcelaCaixa',label:'Parcela mensal Caixa',type:'money',def:720,visivel:v=>v.plano==='caixa'},
+      {key:'aVista',label:'Sinal à vista',type:'money',def:2000},
+      {key:'qtdSinalParcelado',label:'Quantidade de parcelas do sinal',type:'int',def:0,visivel:v=>v.plano==='direto'},
+      {key:'valorSinalParcelado',label:'Valor de cada parcela do sinal',type:'money',def:0,visivel:v=>v.plano==='direto'},
+      {key:'intercalada',label:'Valor de cada intercalada',type:'money',def:5000},
+      {key:'qtdIntercaladas',label:'Quantidade de intercaladas',type:'int',def:2},
+      {key:'valorMensalConstrutora',label:'Valor da mensal da construtora',type:'money',def:716.67},
+      {key:'chave',label:'Chaves',type:'money',def:5000}
     ],
     compute(i) {
-      const f = barcelosFluxo(i);
-      const LIMITE_RENDA = ORBE_RULES.barcelos.incomePct;
-      const limiteParcela = f.renda * LIMITE_RENDA;
-      const maxParcelavel = limiteParcela * i.qtdParcelas;
-      const okParcela = f.parcela <= limiteParcela + 0.005;
-      const parcelasOk = i.qtdParcelas > 0 && i.qtdParcelas <= f.maxParcelas;
-      const okSinal = f.sinal >= f.sinalMin - 0.005;
-      const okFecha = f.dividir >= -0.005;
-      const ok = okParcela && parcelasOk && okSinal && okFecha;
-      const comprometimento = f.renda ? f.parcela / f.renda : 0;
-      // Prazo inválido vem antes no título: com 0 parcelas a parcela zera e passaria
-      // no teste dos 20% sem significar nada.
-      const titulo = !parcelasOk ? `Nº de parcelas fora do limite (máx. ${f.maxParcelas}x)`
-        : !okFecha ? 'Aportes maiores que o imóvel'
-        : !okSinal ? 'Sinal abaixo do mínimo do plano'
-        : okParcela ? 'Parcela dentro do limite (20% da renda)'
-        : 'Parcela acima de 20% da renda — ajustar';
-      const excedente = Math.max(0, f.dividir - maxParcelavel);
-      // sinal sugerido: cobre o mínimo do plano e o excedente acima dos 20%
-      const faltaSinal = Math.max(0, f.sinalMin - f.sinal);
-      const aVistaSug = i.aVista + Math.max(faltaSinal, okParcela ? 0 : excedente);
+      const direto=i.plano==='direto',renda=Number(i.rendaAprovada)||0,imovel=Number(i.valorImovel)||0,desconto=Number(i.desconto)||0;
+      const sinalAVista=Number(i.aVista)||0,qtdSinal=direto?Math.max(0,Math.round(Number(i.qtdSinalParcelado)||0)):0;
+      const sinalParcelado=qtdSinal*(Number(i.valorSinalParcelado)||0),interTotal=(Number(i.intercalada)||0)*(Number(i.qtdIntercaladas)||0);
+      const chave=Number(i.chave)||0,mensal=Number(i.valorMensalConstrutora)||0,qtdMensais=direto?Math.max(0,36-qtdSinal):60;
+      const totalNegocio=imovel-desconto,entradaCaixa=direto?0:imovel-(Number(i.financiamento)||0)-(Number(i.fgts)||0)-(Number(i.subsidio)||0)-desconto;
+      const totalConstrutora=sinalAVista+sinalParcelado+interTotal+chave+mensal*qtdMensais;
+      const saldoProjetado=(direto?totalNegocio:entradaCaixa)-totalConstrutora,limite20=renda*.20;
+      const compMensal=renda?mensal/renda:0,compTotal=renda?(mensal+(direto?0:(Number(i.parcelaCaixa)||0)))/renda:0;
+      const okParcela=mensal<=limite20+.005,okSaldo=Math.abs(saldoProjetado)<=.05,sinalMin=direto?totalNegocio*.30:1000;
+      const okSinal=sinalAVista+sinalParcelado>=sinalMin-.005,pre=direto?0:sinalAVista+interTotal+chave+mensal*30,pos=direto?0:mensal*30;
+      const pctPre=!direto&&totalConstrutora?pre/totalConstrutora:0,pctPos=!direto&&totalConstrutora?pos/totalConstrutora:0;
+      const ok=imovel>0&&okParcela&&okSaldo&&okSinal&&qtdMensais>0;
       return {
-        status: {
-          ok,
-          titulo,
-          checks: [
-            { label: `Parcela ≤ 20% da renda (${fmtMoney(limiteParcela)})`, ok: okParcela },
-            { label: `Parcelamento em até ${f.maxParcelas}x (atual: ${i.qtdParcelas}x)`, ok: parcelasOk },
-            { label: `Sinal ≥ ${f.direto ? '30% do imóvel' : 'R$ 1.000'} (${fmtMoney(f.sinalMin)})`, ok: okSinal },
-          ],
-        },
-        destaque: [
-          { label: 'Saldo a dividir com a construtora', valor: f.dividir, fmt: 'money' },
-          { label: `Parcela (${i.qtdParcelas}x)`, valor: f.parcela, fmt: 'money', forte: true },
-          { label: 'Comprometimento de renda', valor: comprometimento, fmt: 'pct', forte: true },
-        ],
-        linhas: [
-          { label: 'Plano', valor: f.direto ? 'Plano Direto (sem banco)' : 'Plano Caixa (MCMV)', fmt: 'text' },
-          ...(!f.direto ? [{ label: 'Entrada em dinheiro (imóvel − financ. − FGTS − subsídio)', valor: f.entradaTotal, fmt: 'money' }] : []),
-          { label: 'Sinal (1ª + 2ª parte)', valor: f.sinal, fmt: 'money' },
-          { label: 'Intercaladas', valor: f.intercaladas, fmt: 'money' },
-          { label: 'Chaves', valor: i.chave, fmt: 'money' },
-          { label: 'Limite de parcela (20% da renda)', valor: limiteParcela, fmt: 'money' },
-          { label: `Máximo parcelável em ${i.qtdParcelas}x`, valor: maxParcelavel, fmt: 'money' },
-          ...(!parcelasOk
-            ? [{ label: `Nº de parcelas informado (máx. ${f.maxParcelas}x)`, valor: `${i.qtdParcelas}x`, fmt: 'text', alerta: true }]
-            : []),
-          ...(!okSinal ? [{ label: 'Falta para o sinal mínimo', valor: faltaSinal, fmt: 'money', alerta: true }] : []),
-          ...(!okParcela ? [{ label: 'Excedente acima de 20% da renda', valor: excedente, fmt: 'money', alerta: true }] : []),
-          ...(!okParcela || !okSinal
-            ? [{ label: 'Entrada à vista sugerida', valor: Math.ceil(aVistaSug), fmt: 'money', alerta: true }]
-            : []),
-        ],
+        status:{ok,titulo:!okSaldo?'Fluxo não fecha — revisar valores':!okSinal?'Sinal abaixo do mínimo do plano':!okParcela?'Mensal da construtora acima de 20% da renda':'Fluxo dentro das condições informadas',
+          checks:[{label:'Mensal da construtora até 20% da renda ('+fmtMoney(limite20)+')',ok:okParcela},{label:'Sinal mínimo '+fmtMoney(sinalMin),ok:okSinal},{label:'Fluxo fecha com o valor do imóvel',ok:okSaldo},...(!direto?[{label:'Comprometimento total (Caixa + construtora): '+(compTotal*100).toFixed(1)+'%',ok:compTotal<=.5}]:[])]},
+        destaque:[{label:'Mensal da construtora',valor:mensal,fmt:'money',forte:true},{label:'Saldo / diferença do fluxo',valor:saldoProjetado,fmt:'money',forte:true},{label:'Comprometimento da renda (construtora)',valor:compMensal,fmt:'pct'},...(!direto?[{label:'Parcela Caixa + mensal construtora',valor:(Number(i.parcelaCaixa)||0)+mensal,fmt:'money',forte:true}]:[])],
+        linhas:[{label:'Modalidade',valor:direto?'Associativo Venda Direta':'Associativo Caixa',fmt:'text'},{label:'Valor do imóvel com desconto',valor:totalNegocio,fmt:'money'},
+          ...(!direto?[{label:'Avaliação Caixa',valor:Number(i.avaliacaoCaixa)||0,fmt:'money'},{label:'Financiamento Caixa',valor:Number(i.financiamento)||0,fmt:'money'},{label:'Subsídio',valor:Number(i.subsidio)||0,fmt:'money'},{label:'FGTS',valor:Number(i.fgts)||0,fmt:'money'},{label:'Entrada necessária',valor:entradaCaixa,fmt:'money'},{label:'Parcela Caixa',valor:Number(i.parcelaCaixa)||0,fmt:'money'},{label:'Caixa + construtora',valor:(Number(i.parcelaCaixa)||0)+mensal,fmt:'money'},{label:'Comprometimento total',valor:compTotal,fmt:'pct'},{label:'Distribuição pré-chaves (30 meses)',valor:pctPre,fmt:'pct'},{label:'Distribuição pós-chaves (30 meses)',valor:pctPos,fmt:'pct'}]:[{label:'Sinal parcelado',valor:sinalParcelado,fmt:'money'},{label:'Quantidade de mensais',valor:qtdMensais+'x',fmt:'text'}]),
+          {label:'Sinal à vista',valor:sinalAVista,fmt:'money'},{label:'Intercaladas',valor:interTotal,fmt:'money'},{label:'Mensais da construtora ('+qtdMensais+'x)',valor:mensal*qtdMensais,fmt:'money'},{label:'Chaves',valor:chave,fmt:'money'},{label:'Total do fluxo da construtora',valor:totalConstrutora,fmt:'money'},{label:'Limite de 20% da renda',valor:limite20,fmt:'money'},{label:'Valor restante / sobrando',valor:saldoProjetado,fmt:'money',alerta:!okSaldo}]
       };
     },
-    resumo(i, money) {
-      const f = barcelosFluxo(i);
-      return [
-        { label: 'Plano', valor: f.direto ? 'Plano Direto' : 'Plano Caixa (MCMV)', fmt: 'text' },
-        { label: 'Valor do imóvel', valor: i.valorImovel, fmt: 'money' },
-        ...(!f.direto ? [
-          { label: 'Avaliação da Caixa', valor: i.avaliacaoCaixa, fmt: 'money' },
-          { label: 'Valor do financiamento', valor: i.financiamento, fmt: 'money' },
-          ...(i.fgts > 0 ? [{ label: 'FGTS', valor: i.fgts, fmt: 'money' }] : []),
-          ...(i.subsidio > 0 ? [{ label: 'Subsídio', valor: i.subsidio, fmt: 'money' }] : []),
-        ] : []),
-        { label: 'Sinal / entrada à vista (1ª parte)', valor: i.aVista, fmt: 'money' },
-        ...(i.sinalIntercalado > 0 ? [{ label: 'Sinal intercalado (2ª parte)', valor: i.sinalIntercalado, fmt: 'money' }] : []),
-        ...(i.qtdIntercaladas > 0 && i.intercalada > 0 ? [{ label: 'Intercaladas', valor: `${i.qtdIntercaladas}x de ${money(i.intercalada)}`, fmt: 'text' }] : []),
-        { label: 'Chaves', valor: i.chave, fmt: 'money' },
-        { label: 'Saldo com a construtora', valor: f.dividir, fmt: 'money' },
-        { label: 'Mensais', valor: `${i.qtdParcelas}x de ${money(f.parcela)}`, fmt: 'text' },
-        ...(!f.direto ? [{ label: 'Parcela Caixa (pós-chaves)', valor: i.parcelaCaixa || 0, fmt: 'money' }] : []),
-      ];
-    },
+    resumo(i,money) {
+      const direto=i.plano==='direto',imovel=Number(i.valorImovel)||0,desconto=Number(i.desconto)||0,qtdSinal=direto?Math.max(0,Math.round(Number(i.qtdSinalParcelado)||0)):0;
+      const mensal=Number(i.valorMensalConstrutora)||0,qtdMensais=direto?Math.max(0,36-qtdSinal):60,sinalParcelado=qtdSinal*(Number(i.valorSinalParcelado)||0);
+      const total=(Number(i.aVista)||0)+sinalParcelado+(Number(i.intercalada)||0)*(Number(i.qtdIntercaladas)||0)+(Number(i.chave)||0)+mensal*qtdMensais;
+      const entrada=imovel-(Number(i.financiamento)||0)-(Number(i.fgts)||0)-(Number(i.subsidio)||0)-desconto;
+      return [{label:'Modalidade',valor:direto?'Associativo Venda Direta':'Associativo Caixa',fmt:'text'},{label:'Valor do imóvel',valor:imovel,fmt:'money'},{label:'Desconto',valor:desconto,fmt:'money'},...(!direto?[{label:'Avaliação Caixa',valor:i.avaliacaoCaixa,fmt:'money'},{label:'Financiamento',valor:i.financiamento,fmt:'money'},{label:'Entrada calculada',valor:entrada,fmt:'money'},{label:'Parcela Caixa',valor:i.parcelaCaixa,fmt:'money'}]:[]),{label:'Sinal à vista',valor:i.aVista,fmt:'money'},...(direto?[{label:'Sinal parcelado',valor:sinalParcelado,fmt:'money'}]:[]),{label:'Intercaladas',valor:(Number(i.intercalada)||0)*(Number(i.qtdIntercaladas)||0),fmt:'money'},{label:'Mensais',valor:qtdMensais+'x de '+money(mensal),fmt:'text'},{label:'Chaves',valor:i.chave,fmt:'money'},{label:'Total do fluxo da construtora',valor:total,fmt:'money'}];
+    }
   },
  mrv:{nome:'MRV',cor:'#d83b3b',obs:'Plano de pagamento MRV: a entrada é parcelada em 52x decrescentes. O valor financiado é informado e o Orbe calcula a entrada, a carteira MRV de 19% e o sinal.',products:{mrv:{nome:'Plano de pagamento'}},fields:[
   {k:'valorImovel',l:'Valor do imóvel',t:'money',d:389990},
