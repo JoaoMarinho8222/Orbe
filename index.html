@@ -598,7 +598,7 @@ body.light{
   .mrv-field.full{grid-column:auto}
 }
 
-<style>/* ORBE BLUE GLASS — visual operacional premium */
+/* ORBE BLUE GLASS — visual operacional premium */
 :root{--bg:#071426;--bg-2:#0b1d34;--panel:#102641;--panel-2:#173453;--glass:rgba(132,177,232,.075);--glass-strong:rgba(152,194,244,.12);--stroke:rgba(169,204,244,.13);--stroke-strong:rgba(181,215,255,.23);--text:#eef5ff;--muted:#9aafca;--muted-2:#6f86a5;--moss:#65a8ff;--moss-2:#3f83e8;--moss-deep:#173f70;--lime:#b5ddff;--good:#65d7a4;--good-bg:rgba(66,201,144,.11);--bad:#ff918d;--bad-bg:rgba(255,108,108,.10);--warn:#f5c66f;--shadow:0 28px 80px rgba(0,7,20,.42);--shadow-soft:0 14px 40px rgba(0,7,20,.26)}
 body{color:var(--text);background:radial-gradient(ellipse at 76% 6%,rgba(48,126,225,.18),transparent 30%),radial-gradient(ellipse at 8% 76%,rgba(24,91,168,.14),transparent 32%),linear-gradient(135deg,#050d1a 0%,#091a30 48%,#0d2542 100%)}
 body:before{opacity:.12;background-image:linear-gradient(rgba(157,198,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(157,198,248,.07) 1px,transparent 1px)}
@@ -648,6 +648,35 @@ body:before{opacity:.12;background-image:linear-gradient(rgba(157,198,248,.07) 1
 @media(max-width:1120px){.workspace{grid-template-columns:minmax(0,1fr) minmax(250px,.78fr)}.form-shell{grid-column:1/-1}.result-shell,.proposal-shell{grid-column:auto;grid-row:auto;position:static}.proposal-list-row{grid-template-columns:minmax(0,1fr) auto auto}.proposal-list-row>small{display:none}}
 @media(max-width:760px){.app{display:block}.sidebar{display:none}.main{padding:14px 12px 90px}.topbar{align-items:flex-start;flex-direction:column;padding-bottom:13px}.top-actions{width:100%;flex-wrap:wrap}.hero{align-items:flex-start;flex-direction:column}.hero h1{font-size:28px}.hero-cta{width:100%;flex-wrap:wrap}.workspace{grid-template-columns:1fr}.form-shell,.result-shell,.proposal-shell{grid-column:auto;grid-row:auto;position:static}.result-hero{grid-template-columns:1fr 1fr}.proposal-list-row{grid-template-columns:1fr auto}.proposal-list-row>small{display:none}.proposal-list-row .badge-mini{display:none}.proposal-hub-actions{flex-direction:column}.proposal-hub-actions .btn{width:100%}.meter-layout{grid-template-columns:54px 1fr}}
 @media(prefers-reduced-motion:reduce){.meter-fill,.panel,.btn{transition:none!important}}
+
+/* Azul como identidade global; cores quentes permanecem apenas onde são identidade da construtora. */
+body{--brand:#3f83e8;--brand-2:#8bc2ff;--brand-soft:rgba(63,131,232,.10);--brand-line:rgba(139,194,255,.24);--brand-glow:rgba(63,131,232,.14)}
+body.company-barcelos{--brand:#3f83e8;--brand-2:#8bc2ff;--brand-soft:rgba(63,131,232,.10);--brand-line:rgba(139,194,255,.24);--brand-glow:rgba(63,131,232,.14)}
+body.company-mouradubeux{--brand:#287fbd;--brand-2:#79c5f4;--brand-soft:rgba(40,127,189,.10);--brand-line:rgba(121,197,244,.24);--brand-glow:rgba(40,127,189,.14)}
+body.light{color:#19324f;background:linear-gradient(135deg,#e8f2fc 0%,#f6f9fe 58%,#dceafa 100%)}
+body.light .sidebar{background:linear-gradient(180deg,rgba(245,250,255,.97),rgba(230,241,252,.97));border-right-color:rgba(49,102,162,.14)}
+body.light .nav-label{color:#7890ac}
+body.light .nav button{color:#607895}
+body.light .nav button.active{background:linear-gradient(135deg,rgba(65,139,220,.16),rgba(65,139,220,.07));color:#1e4f83;border-color:rgba(65,139,220,.18)}
+body.light .nav button.active:before{background:#438de0}
+body.light .profile,body.light .companybar{background:rgba(255,255,255,.72);border-color:rgba(49,102,162,.14)}
+body.light .panel{background:linear-gradient(155deg,rgba(255,255,255,.93),rgba(235,244,253,.95));border-color:rgba(49,102,162,.15)}
+body.light .panel-head{border-bottom-color:rgba(49,102,162,.12)}
+body.light .panel-head h3,body.light .hero h1{color:#19324f}
+body.light .panel-head p,body.light .field label,body.light .hint{color:#6f85a1}
+body.light .field input,body.light .field select{background:rgba(255,255,255,.82);color:#19324f;border-color:rgba(49,102,162,.18)}
+body.light .fact,body.light .metric{background:rgba(255,255,255,.72);border-color:rgba(49,102,162,.12)}
+body.light .fact .k,body.light .metric .k,body.light .meter-copy p{color:#6c82a0}
+body.light .fact .v,body.light .metric .v{color:#1c3a5d}
+body.light .meter-track{background:linear-gradient(180deg,#d9e8f7,#eff6fd);border-color:rgba(49,102,162,.18)}
+body.light .meter-percent{color:#204a77}
+body.light .meter-checks li{color:#35506f}
+body.light .meter-summary{background:rgba(76,142,213,.07);color:#46617f}
+body.light .modal{background:linear-gradient(150deg,#fff,#e9f2fc);color:#19324f}
+body.light .modal h3,body.light .mk,body.light .mv{color:#19324f}
+body.light .start-screen{background:radial-gradient(ellipse at 78% 10%,rgba(53,133,223,.12),transparent 28%),linear-gradient(135deg,#e8f2fc,#f6f9fe 62%,#dceafa)}
+body.light .start-card{background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(234,244,254,.92));border-color:rgba(49,102,162,.16)}
+body.light .start-card h3{color:#19324f}
 </style></head><body>
 <div class="start-screen" id="startScreen">
   <div class="start-shell">
@@ -684,7 +713,7 @@ body:before{opacity:.12;background-image:linear-gradient(rgba(157,198,248,.07) 1
     <nav class="nav">
       <button type="button" data-nav="clients"><span class="icon">◎</span><span class="txt">Clientes</span></button>
       <button type="button" data-nav="followup"><span class="icon">▦</span><span class="txt">Acompanhamento</span></button>
-      <button type="button" data-nav="history"><span class="icon">◌</span><span class="txt">Histórico</span></button>
+      <button type="button" id="navHistory" data-nav="history"><span class="icon">◌</span><span class="txt">Histórico</span></button>
     </nav>
     <div class="nav-label">Sistema</div>
     <nav class="nav">
