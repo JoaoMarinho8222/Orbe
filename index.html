@@ -871,6 +871,67 @@ body.light .home-recent-stage{color:#38677a}
 @media(max-width:1240px){.home-grid-layout{grid-template-columns:minmax(0,1fr) 270px}.home-company-grid{grid-template-columns:1fr}.home-feature-art{width:145px;flex-basis:145px}}
 @media(max-width:940px){.home-grid-layout{grid-template-columns:1fr}.home-aside{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.home-company-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.home-view{padding:6px 0 26px}.home-welcome{align-items:flex-start;flex-direction:column;margin-bottom:17px}.home-welcome h1{font-size:30px}.home-welcome-actions{width:100%;justify-content:stretch}.home-welcome-actions .btn{flex:1;min-width:0}.home-grid-layout{grid-template-columns:1fr}.home-feature-panel{min-height:0;padding:20px}.home-feature-art{display:none}.home-company-grid{grid-template-columns:1fr}.home-aside{grid-template-columns:1fr}.home-section-head{align-items:flex-start}.home-section-note{display:none}.home-recent-stage{display:none}}
+
+/* CENTRAL COMERCIAL — layout de lista, faixa de ação e retomada */
+.home-view{max-width:1480px;margin:0 auto;padding:15px 0 40px}
+.home-welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:2px 0 23px}
+.home-welcome h1{margin:10px 0 0;font-family:var(--display);font-size:clamp(30px,3vw,42px);line-height:1.05;letter-spacing:-1.25px;color:#f0fbfc}
+.home-welcome h1 em{font-style:normal;background:linear-gradient(100deg,#8ae7e5,#45c2d0 58%,#a0d9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-welcome p{margin:8px 0 0;color:#9ab9c6;font-size:11px;line-height:1.6;max-width:660px}
+.home-welcome-actions{display:flex;align-items:center;gap:8px}.home-secondary-action{min-width:198px}
+.home-launch-panel{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:154px;overflow:hidden;margin-bottom:22px;padding:23px 27px;border:1px solid rgba(103,210,218,.24);border-radius:18px;background:radial-gradient(ellipse at 84% 5%,rgba(60,205,211,.18),transparent 27%),linear-gradient(112deg,#08243a 0%,#0b3b50 48%,#0d5a69 100%);box-shadow:0 19px 52px rgba(0,8,17,.27),inset 0 1px 0 rgba(255,255,255,.06)}
+.home-launch-copy{position:relative;z-index:2;max-width:720px}
+.home-launch-copy h2{margin:10px 0 0;color:#f2fbfc;font-family:var(--display);font-size:clamp(21px,2.1vw,28px);line-height:1.13;letter-spacing:-.65px}
+.home-launch-copy p{margin:8px 0 0;color:#b0d0d8;font-size:10px;line-height:1.55;max-width:640px}
+.home-launch-action{position:relative;z-index:2;display:grid;justify-items:end;gap:8px;min-width:195px}
+.home-launch-action .home-feature-button{min-width:185px;justify-content:space-between;padding:12px 15px}
+.home-launch-hint{color:#87b9c3;font-size:7px;text-align:right}
+.home-launch-glow{position:absolute;z-index:1;right:155px;top:50%;width:240px;height:240px;transform:translateY(-50%);border:1px solid rgba(135,226,226,.11);border-radius:50%;box-shadow:0 0 0 28px rgba(107,220,221,.025),0 0 0 58px rgba(107,220,221,.018);pointer-events:none}
+.home-work-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.82fr);gap:17px;align-items:start}
+.home-companies-section{min-width:0}.home-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:11px}
+.home-section-head h2{margin:5px 0 0;color:#e8f6f9;font-family:var(--display);font-size:17px;letter-spacing:-.35px}
+.home-section-head p{margin:4px 0 0;color:#8eacba;font-size:9px}
+.home-section-note{color:#78a9b6;font-size:7px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.home-company-list{display:grid;gap:7px}
+.home-company-row{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,1.3fr);align-items:center;gap:16px;min-height:68px;padding:10px 13px;border:1px solid rgba(151,206,222,.14);border-radius:12px;background:linear-gradient(105deg,rgba(17,55,73,.72),rgba(7,31,47,.84));box-shadow:0 9px 24px rgba(0,7,15,.13);transition:border-color .18s,background .18s,transform .18s}
+.home-company-row:hover{border-color:rgba(89,200,211,.31);background:linear-gradient(105deg,rgba(20,67,85,.85),rgba(8,39,56,.91));transform:translateY(-1px)}
+.home-company-main{display:flex;align-items:center;gap:11px;min-width:0;padding:0;border:0;background:transparent;color:inherit;text-align:left}
+.home-company-monogram{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(99,204,215,.21);border-radius:10px;background:linear-gradient(145deg,rgba(63,186,201,.22),rgba(14,83,111,.3));color:#b5ecf0;font-family:var(--display);font-weight:800;font-size:14px}
+.home-company-info{display:grid;gap:4px;min-width:0}.home-company-info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#eef9fb;font-family:var(--display);font-size:12px}.home-company-info small{color:#7fa7b5;font-size:7px}
+.home-company-open-label{display:inline-flex;align-items:center;gap:6px;margin-left:auto;color:#84d9e0;font-size:8px;font-weight:900;white-space:nowrap}.home-company-open-label i{font-size:13px;font-style:normal;transition:transform .18s}.home-company-main:hover .home-company-open-label i{transform:translateX(3px)}
+.home-product-list{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;margin:0;padding:0;border:0}
+.home-product-link{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 7px;border:1px solid rgba(151,206,222,.13);border-radius:7px;background:rgba(121,190,204,.045);color:#a7c9d2;font-size:7px;font-weight:700;text-align:left}
+.home-product-link:hover{border-color:rgba(92,209,217,.3);background:rgba(35,163,183,.1);color:#e1fbfc}
+.home-products-more{padding:5px 7px;border:1px solid rgba(151,206,222,.11);border-radius:7px;background:transparent;color:#77b4bf;font-size:7px;font-weight:800}
+.home-no-products{color:#83aab7;font-size:8px}
+.home-right-column{display:grid;gap:12px;min-width:0}
+.home-side-panel{padding:15px;border:1px solid rgba(151,206,222,.15);border-radius:15px;background:linear-gradient(155deg,rgba(17,50,68,.88),rgba(7,27,43,.94));box-shadow:0 15px 40px rgba(0,7,15,.2)}
+.home-side-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.home-side-heading h2{margin:5px 0 0;color:#e8f6f9;font-family:var(--display);font-size:16px}
+.home-panel-description{margin:7px 0 12px;color:#8eacba;font-size:8px;line-height:1.45}
+.home-text-button{padding:5px 0;border:0;background:transparent;color:#84dce2;font-size:8px;font-weight:900;white-space:nowrap}.home-text-button span{font-size:13px;margin-left:4px}
+.home-recent-list{display:grid;gap:6px}
+.home-recent-row{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:9px;border:1px solid rgba(151,206,222,.11);border-radius:9px;background:rgba(15,51,69,.52);color:inherit;text-align:left;transition:border-color .18s,background .18s}
+.home-recent-row:hover{border-color:rgba(85,199,211,.28);background:rgba(21,68,85,.76)}
+.home-recent-mark{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:7px;background:rgba(44,163,186,.13);color:#86dce3;font-size:11px}
+.home-recent-copy{display:grid;gap:3px;flex:1;min-width:0}.home-recent-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e4f2f5;font-size:8px}.home-recent-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#83a3b0;font-size:7px}
+.home-recent-stage{padding:3px 5px;border:1px solid rgba(151,206,222,.13);border-radius:999px;color:#9bc0ca;font-size:6.5px;white-space:nowrap}
+.home-recent-row>i{color:#78cbd5;font-style:normal}
+.home-empty{display:grid;gap:4px;padding:13px;border:1px dashed rgba(151,206,222,.18);border-radius:10px;color:#dcecf0}.home-empty b{font-size:8px}.home-empty span{color:#86a9b6;font-size:7px}
+.home-shortcuts-panel .home-side-heading{margin-bottom:8px}
+.home-action-row{display:flex;align-items:center;gap:9px;width:100%;padding:9px 1px;border:0;border-top:1px solid rgba(151,206,222,.10);background:transparent;color:inherit;text-align:left}
+.home-action-icon{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border:1px solid rgba(99,204,215,.2);border-radius:8px;background:rgba(42,153,178,.11);color:#a6e7ea;font-size:11px}
+.home-action-row>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}.home-action-row b{color:#dfedf1;font-size:8px}.home-action-row small{color:#7fa0ad;font-size:7px}.home-action-row i{color:#78cbd5;font-size:14px;font-style:normal;transition:transform .18s}.home-action-row:hover i{transform:translateX(3px)}
+body.light .home-welcome h1,body.light .home-section-head h2,body.light .home-side-heading h2{color:#183d50}
+body.light .home-welcome p,body.light .home-section-head p,body.light .home-panel-description{color:#698797}
+body.light .home-launch-panel{box-shadow:0 16px 38px rgba(25,109,131,.12)}
+body.light .home-company-row,body.light .home-side-panel,body.light .home-recent-row{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(229,244,247,.96));border-color:rgba(41,111,133,.15)}
+body.light .home-company-info b,body.light .home-action-row b,body.light .home-recent-copy b{color:#183d50}
+body.light .home-company-info small,body.light .home-action-row small,body.light .home-recent-copy small{color:#698797}
+body.light .home-product-list,body.light .home-action-row{border-top-color:rgba(41,111,133,.12)}body.light .home-recent-stage{color:#38677a}
+@media(max-width:1220px){.home-work-grid{grid-template-columns:minmax(0,1.35fr) minmax(255px,.8fr)}.home-company-row{grid-template-columns:minmax(170px,.7fr) minmax(0,1.3fr)}}
+@media(max-width:1020px){.home-work-grid{grid-template-columns:1fr}.home-right-column{grid-template-columns:1fr 1fr;align-items:start}.home-company-row{grid-template-columns:minmax(210px,.8fr) minmax(0,1.2fr)}}
+@media(max-width:760px){.home-view{padding:6px 0 26px}.home-welcome{align-items:flex-start;flex-direction:column;margin-bottom:16px}.home-welcome h1{font-size:30px}.home-welcome-actions{width:100%}.home-welcome-actions .btn{width:100%}.home-launch-panel{align-items:flex-start;flex-direction:column;gap:15px;min-height:0;padding:19px}.home-launch-glow{right:-50px;top:15px;transform:none}.home-launch-action{justify-items:start;width:100%}.home-launch-action .home-feature-button{width:100%}.home-launch-hint{text-align:left}.home-work-grid{grid-template-columns:1fr}.home-company-row{grid-template-columns:1fr;gap:8px;padding:11px}.home-product-list{padding-left:45px}.home-right-column{grid-template-columns:1fr}.home-recent-stage{display:none}}
 </style></head><body>
 <div class="app">
   <aside class="sidebar">
@@ -910,59 +971,51 @@ body.light .home-recent-stage{color:#38677a}
       <header class="home-welcome">
         <div class="home-welcome-copy">
           <div class="home-kicker"><span class="home-kicker-dot"></span> CENTRAL DE OPERAÇÕES COMERCIAIS</div>
-          <h1>Seu próximo negócio começa <em>aqui.</em></h1>
-          <p>Organize atendimentos, encontre empreendimentos e monte propostas em um só ambiente.</p>
+          <h1>Bem-vindo ao <em>Orbe.</em></h1>
+          <p>Seu ambiente de trabalho para consultar empreendimentos, estruturar propostas e acompanhar clientes.</p>
         </div>
         <div class="home-welcome-actions">
-          <button class="btn primary home-main-action" id="homeNewSimulation">＋ Iniciar simulação</button>
           <button class="btn home-secondary-action" id="homeSearch">⌕ Buscar cliente ou proposta</button>
         </div>
       </header>
 
-      <div class="home-grid-layout">
-        <div class="home-primary">
-          <section class="home-feature-panel">
-            <div class="home-feature-content">
-              <span class="home-feature-label">NOVA SIMULAÇÃO</span>
-              <h2>Encontre a condição certa para cada cliente.</h2>
-              <p>Escolha uma construtora ou abra diretamente um empreendimento. O Orbe carrega as regras e os campos correspondentes.</p>
-              <button class="home-feature-button" id="homeChooseCompany">Escolher construtora <span>→</span></button>
-            </div>
-            <div class="home-feature-art" aria-hidden="true">
-              <div class="home-orbit home-orbit-one"></div>
-              <div class="home-orbit home-orbit-two"></div>
-              <div class="home-orbit-core">O</div>
-            </div>
-          </section>
+      <section class="home-launch-panel">
+        <div class="home-launch-copy">
+          <span class="home-feature-label">NOVA SIMULAÇÃO</span>
+          <h2>Encontre a condição certa para cada cliente.</h2>
+          <p>Selecione uma construtora ou acesse diretamente um empreendimento. O Orbe prepara o simulador com as regras correspondentes.</p>
+        </div>
+        <div class="home-launch-action">
+          <button class="home-feature-button" id="homeNewSimulation">Iniciar simulação <span>→</span></button>
+          <span class="home-launch-hint">Acesso às sete construtoras cadastradas</span>
+        </div>
+        <div class="home-launch-glow" aria-hidden="true"></div>
+      </section>
 
-          <section class="home-section" id="homeCompaniesSection">
-            <div class="home-section-head">
-              <div><span class="home-section-kicker">PORTFÓLIO</span><h2>Construtoras e empreendimentos</h2><p>Acesse uma construtora ou selecione um produto diretamente.</p></div>
-              <span class="home-section-note">ACESSO RÁPIDO</span>
-            </div>
-            <div class="home-company-grid" id="homeCompanyGrid"></div>
-          </section>
+      <div class="home-work-grid">
+        <section class="home-section home-companies-section" id="homeCompaniesSection">
+          <div class="home-section-head">
+            <div><span class="home-section-kicker">PORTFÓLIO</span><h2>Construtoras e empreendimentos</h2><p>Abra o simulador ou escolha um produto diretamente.</p></div>
+            <span class="home-section-note">ACESSO DIRETO</span>
+          </div>
+          <div class="home-company-list" id="homeCompanyGrid"></div>
+        </section>
 
-          <section class="home-section home-recent-section">
-            <div class="home-section-head">
-              <div><span class="home-section-kicker">CONTINUIDADE</span><h2>Retomar trabalho</h2><p>Volte para uma simulação aberta ou uma proposta salva.</p></div>
-              <button class="home-text-button" id="homeOpenProposals">Ver propostas <span>→</span></button>
+        <aside class="home-right-column">
+          <section class="home-side-panel home-recent-panel">
+            <div class="home-side-heading">
+              <div><span class="home-section-kicker">CONTINUIDADE</span><h2>Retomar trabalho</h2></div>
+              <button class="home-text-button" id="homeOpenProposals">Ver todas <span>→</span></button>
             </div>
+            <p class="home-panel-description">Continue uma simulação aberta ou recupere uma proposta salva.</p>
             <div class="home-recent-list" id="homeRecentList"></div>
           </section>
-        </div>
 
-        <aside class="home-aside">
-          <section class="home-side-panel">
-            <div class="home-side-heading"><span class="home-section-kicker">ROTINA COMERCIAL</span><h2>Atalhos de trabalho</h2></div>
-            <button class="home-action-row" data-home-module="proposals"><span class="home-action-icon">▤</span><span><b>Propostas</b><small>Consultar, comparar e apresentar</small></span><i>→</i></button>
-            <button class="home-action-row" data-home-module="clients"><span class="home-action-icon">◎</span><span><b>Clientes</b><small>Consultar clientes dos atendimentos</small></span><i>→</i></button>
-            <button class="home-action-row" data-home-module="followup"><span class="home-action-icon">▦</span><span><b>Acompanhamento</b><small>Organizar etapas e retornos</small></span><i>→</i></button>
-            <button class="home-action-row" data-home-module="history"><span class="home-action-icon">◷</span><span><b>Histórico</b><small>Retomar registros anteriores</small></span><i>→</i></button>
-          </section>
-          <section class="home-side-note">
-            <span class="home-note-symbol">i</span>
-            <div><b>Um só ambiente de trabalho</b><p>Dados do cliente, regras comerciais, simulações e propostas ficam organizados no mesmo fluxo.</p></div>
+          <section class="home-side-panel home-shortcuts-panel">
+            <div class="home-side-heading"><div><span class="home-section-kicker">ROTINA COMERCIAL</span><h2>Acessos rápidos</h2></div></div>
+            <button class="home-action-row" data-home-module="clients"><span class="home-action-icon">◎</span><span><b>Clientes</b><small>Consultar atendimentos</small></span><i>→</i></button>
+            <button class="home-action-row" data-home-module="followup"><span class="home-action-icon">▦</span><span><b>Acompanhamento</b><small>Etapas e retornos</small></span><i>→</i></button>
+            <button class="home-action-row" data-home-module="history"><span class="home-action-icon">◷</span><span><b>Histórico</b><small>Propostas anteriores</small></span><i>→</i></button>
           </section>
         </aside>
       </div>
@@ -2527,27 +2580,31 @@ function renderStartScreen(){
     const company=DATA[id]||{nome:id,products:{}};
     const title=id==='barcelos'?'Barcelos':(company.nome||id);
     const products=Object.entries(getProducts(company)||{});
-    const productButtons=products.slice(0,3).map(function(pair){
+    const visible=products.slice(0,3).map(function(pair){
       const key=pair[0],p=pair[1]||{};
       return '<button type="button" class="home-product-link" data-home-product="'+escapeAttr(id+'|'+key)+'">'+escapeHtml(p.nome||key)+'</button>';
     }).join('');
-    const more=products.length>3?'<span class="home-products-more">+'+(products.length-3)+' opções</span>':'';
-    return '<article class="home-company-card">'+
-      '<div class="home-company-head"><span class="home-company-monogram">'+escapeHtml(title.trim().charAt(0).toUpperCase())+'</span><span class="home-company-count">'+products.length+' '+(products.length===1?'opção':'opções')+'</span></div>'+
-      '<div class="home-company-title">'+escapeHtml(title)+'</div>'+
-      '<button type="button" class="home-company-open" data-home-company="'+escapeAttr(id)+'">Abrir simulador <span>→</span></button>'+
-      (products.length?'<div class="home-product-list">'+productButtons+more+'</div>':'<div class="home-products-more">Simulador comercial</div>')+
+    const more=products.length>3
+      ?'<button type="button" class="home-products-more" data-home-company="'+escapeAttr(id)+'">+'+(products.length-3)+' opções</button>'
+      :'';
+    return '<article class="home-company-row">'+
+      '<button type="button" class="home-company-main" data-home-company="'+escapeAttr(id)+'">'+
+        '<span class="home-company-monogram">'+escapeHtml(title.trim().charAt(0).toUpperCase())+'</span>'+
+        '<span class="home-company-info"><b>'+escapeHtml(title)+'</b><small>'+products.length+' '+(products.length===1?'opção cadastrada':'opções cadastradas')+'</small></span>'+
+        '<span class="home-company-open-label">Abrir simulador <i>→</i></span>'+
+      '</button>'+
+      '<div class="home-product-list">'+(visible||'<span class="home-no-products">Simulador comercial</span>')+more+'</div>'+
     '</article>';
   }).join('');
 
-  const rows=buildRecentRows().slice(0,5);
+  const rows=buildRecentRows().slice(0,4);
   recent.innerHTML=rows.length?rows.map(function(x,i){
     const name=x.client&&x.client!=='Sem cliente'?x.client:'Simulação em andamento';
     return '<button type="button" class="home-recent-row" data-home-recent="'+i+'">'+
       '<span class="home-recent-mark">↗</span>'+
       '<span class="home-recent-copy"><b>'+escapeHtml(name)+'</b><small>'+escapeHtml(x.meta)+' · '+escapeHtml(x.date)+'</small></span>'+
       '<span class="home-recent-stage">'+escapeHtml(x.stage)+'</span><i>→</i></button>';
-  }).join(''):'<div class="home-empty"><b>Nenhuma proposta recente</b><span>As simulações abertas e os registros salvos aparecerão aqui.</span></div>';
+  }).join(''):'<div class="home-empty"><b>Nenhuma proposta recente</b><span>As simulações em andamento e os registros salvos aparecerão aqui.</span></div>';
 
   grid.querySelectorAll('[data-home-company]').forEach(function(btn){
     btn.onclick=function(){enterCompany(btn.dataset.homeCompany)};
@@ -2565,14 +2622,14 @@ function renderStartScreen(){
       else{loadHistory(item.hist);}
     };
   });
-  document.getElementById('homeNewSimulation').onclick=function(){document.getElementById('homeCompaniesSection').scrollIntoView({behavior:'smooth',block:'start'})};
-  document.getElementById('homeChooseCompany').onclick=function(){document.getElementById('homeCompaniesSection').scrollIntoView({behavior:'smooth',block:'start'})};
+  document.getElementById('homeNewSimulation').onclick=function(){
+    document.getElementById('homeCompaniesSection').scrollIntoView({behavior:'smooth',block:'start'});
+  };
   document.getElementById('homeSearch').onclick=openSearch;
   document.getElementById('homeOpenProposals').onclick=openProposals;
   document.querySelectorAll('[data-home-module]').forEach(function(btn){
     btn.onclick=function(){
       const action=btn.dataset.homeModule;
-      if(action==='proposals')openProposals();
       if(action==='clients')openClients();
       if(action==='followup')openKanban();
       if(action==='history')openHistory();
